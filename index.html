@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecología Microbiana de los Alimentos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .factor-card {
+            transition: all 0.3s ease;
+        }
+        .factor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .temperature-zone {
+            transition: all 0.3s ease;
+        }
+        .danger-zone {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        .microbe-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .interactive-element {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .interactive-element:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-green-50 min-h-full font-sans">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">🦠 Ecología Microbiana de los Alimentos</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Explora cómo los microorganismos interactúan con su entorno alimentario. 
+                Haz clic en los elementos para descubrir más información.
+            </p>
+        </div>
+
+        <!-- Main Content Tabs -->
+        <div class="mb-8">
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="showSection('intro')" id="tab-intro" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                    Introducción
+                </button>
+                <button onclick="showSection('extrinsecos')" id="tab-extrinsecos" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                    Factores Extrínsecos
+                </button>
+                <button onclick="showSection('intrinsecos')" id="tab-intrinsecos" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                    Factores Intrínsecos
+                </button>
+                <button onclick="showSection('simulador')" id="tab-simulador" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                    Simulador
+                </button>
+                <button onclick="showSection('desafio')" id="tab-desafio" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                    Desafío para el MVZ
+                </button>
+            </div>
+        </div>
+
+        <!-- Introduction Section -->
+        <div id="section-intro" class="section">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <div class="flex items-center mb-6">
+                    <div class="text-6xl mr-4 microbe-icon">🍎</div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">¿Qué es la Ecología Microbiana?</h2>
+                        <p class="text-gray-600">El estudio de las interacciones de los microorganismos con su entorno alimentario</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-blue-50 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-3">🎯 Objetivo Principal</h3>
+                        <p class="text-gray-700">
+                            Controlar si un microorganismo <strong>crece</strong>, <strong>sobrevive</strong> o <strong>muere</strong> 
+                            en el alimento mediante la manipulación de factores ambientales y del propio alimento.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-green-800 mb-3">⚖️ La Batalla Constante</h3>
+                        <p class="text-gray-700">
+                            Los microorganismos luchan constantemente contra las condiciones que les imponemos. 
+                            Nuestro trabajo es crear un ambiente hostil para los patógenos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <div class="inline-flex items-center bg-yellow-100 rounded-lg p-4">
+                        <span class="text-2xl mr-3">🔬</span>
+                        <span class="text-lg font-medium text-yellow-800">
+                            El alimento es el <strong>ecosistema</strong> donde ocurre toda la acción
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Factores Extrínsecos Section -->
+        <div id="section-extrinsecos" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    🌡️ Factores Extrínsecos
+                    <span class="block text-lg font-normal text-gray-600 mt-2">Las Condiciones del Almacenamiento</span>
+                </h2>
+
+                <!-- Temperature Factor -->
+                <div class="factor-card bg-red-50 rounded-lg p-6 mb-6 border-l-4 border-red-500">
+                    <h3 class="text-2xl font-semibold text-red-800 mb-4 cursor-pointer interactive-element" onclick="toggleDetails('temp-details')">
+                        🌡️ Temperatura - El Factor Más Poderoso
+                    </h3>
+                    
+                    <div id="temp-details" class="space-y-4">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-blue-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">❄️</div>
+                                <h4 class="font-semibold text-blue-800">Psicrótrofos</h4>
+                                <p class="text-sm text-blue-700">&lt;7°C</p>
+                                <p class="text-xs mt-2">Listeria, Pseudomonas</p>
+                            </div>
+                            <div class="bg-yellow-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🌡️</div>
+                                <h4 class="font-semibold text-yellow-800">Mesófilos</h4>
+                                <p class="text-sm text-yellow-700">20-45°C</p>
+                                <p class="text-xs mt-2">Mayoría de patógenos</p>
+                            </div>
+                            <div class="bg-red-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🔥</div>
+                                <h4 class="font-semibold text-red-800">Termófilos</h4>
+                                <p class="text-sm text-red-700">&gt;45°C</p>
+                                <p class="text-xs mt-2">Altas temperaturas</p>
+                            </div>
+                        </div>
+
+                        <!-- Danger Zone -->
+                        <div class="danger-zone rounded-lg p-6 text-center text-white">
+                            <h4 class="text-xl font-bold mb-2">⚠️ ZONA DE PELIGRO ⚠️</h4>
+                            <p class="text-lg">5°C - 60°C</p>
+                            <p class="text-sm mt-2">Máximo 2 horas acumuladas para alimentos perecederos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Humidity Factor -->
+                <div class="factor-card bg-blue-50 rounded-lg p-6 mb-6 border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4 cursor-pointer interactive-element" onclick="toggleDetails('humidity-details')">
+                        💧 Humedad Relativa del Ambiente
+                    </h3>
+                    
+                    <div id="humidity-details" class="hidden space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-blue-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-blue-800 mb-2">HR Alta</h4>
+                                <p class="text-sm text-blue-700">✅ Previene sequedad de la carne</p>
+                                <p class="text-sm text-blue-700">❌ Favorece mohos y bacterias superficiales</p>
+                            </div>
+                            <div class="bg-orange-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-orange-800 mb-2">HR Baja</h4>
+                                <p class="text-sm text-orange-700">✅ Conserva productos curados</p>
+                                <p class="text-sm text-orange-700">❌ Puede secar el producto</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atmospheric Composition -->
+                <div class="factor-card bg-green-50 rounded-lg p-6 mb-6 border-l-4 border-green-500">
+                    <h3 class="text-2xl font-semibold text-green-800 mb-4 cursor-pointer interactive-element" onclick="toggleDetails('atmosphere-details')">
+                        🌬️ Composición Gaseosa de la Atmósfera
+                    </h3>
+                    
+                    <div id="atmosphere-details" class="hidden space-y-4">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-red-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🫁</div>
+                                <h4 class="font-semibold text-red-800">Aerobios</h4>
+                                <p class="text-sm text-red-700">Necesitan O₂</p>
+                                <p class="text-xs mt-2">Ej: Pseudomonas</p>
+                            </div>
+                            <div class="bg-purple-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🚫</div>
+                                <h4 class="font-semibold text-purple-800">Anaerobios</h4>
+                                <p class="text-sm text-purple-700">O₂ es tóxico</p>
+                                <p class="text-xs mt-2">Ej: Clostridium</p>
+                            </div>
+                            <div class="bg-gray-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🔄</div>
+                                <h4 class="font-semibold text-gray-800">Facultativos</h4>
+                                <p class="text-sm text-gray-700">Con o sin O₂</p>
+                                <p class="text-xs mt-2">Ej: Salmonella, E. coli</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-green-100 rounded-lg p-4">
+                            <h4 class="font-semibold text-green-800 mb-2">📦 Envasado en Atmósferas Modificadas (MAP)</h4>
+                            <p class="text-sm text-green-700">
+                                En carne fresca: Alto O₂ (mantiene color rojo) + CO₂ (inhibe Pseudomonas)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Factores Intrínsecos Section -->
+        <div id="section-intrinsecos" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    🧬 Factores Intrínsecos
+                    <span class="block text-lg font-normal text-gray-600 mt-2">Las Propiedades del Alimento</span>
+                </h2>
+
+                <!-- pH Factor -->
+                <div class="factor-card bg-yellow-50 rounded-lg p-6 mb-6 border-l-4 border-yellow-500">
+                    <h3 class="text-2xl font-semibold text-yellow-800 mb-4 cursor-pointer interactive-element" onclick="toggleDetails('ph-details')">
+                        🧪 pH - Acidez/Alcalinidad
+                    </h3>
+                    
+                    <div id="ph-details" class="space-y-4">
+                        <div class="bg-red-100 rounded-lg p-4 text-center">
+                            <h4 class="font-semibold text-red-800 mb-2">🛡️ Barrera Crítica: pH &lt; 4.6</h4>
+                            <p class="text-sm text-red-700">Inhibe la mayoría de bacterias patógenas</p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-orange-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🥩</div>
+                                <h4 class="font-semibold text-orange-800">Carne</h4>
+                                <p class="text-sm text-orange-700">pH ~5.5 (post rigor mortis)</p>
+                            </div>
+                            <div class="bg-pink-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🥛</div>
+                                <h4 class="font-semibold text-pink-800">Fermentación</h4>
+                                <p class="text-sm text-pink-700">Yogur, chorizo</p>
+                            </div>
+                            <div class="bg-green-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🥒</div>
+                                <h4 class="font-semibold text-green-800">Ácidos</h4>
+                                <p class="text-sm text-green-700">Escabeche</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Water Activity -->
+                <div class="factor-card bg-blue-50 rounded-lg p-6 mb-6 border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4 cursor-pointer interactive-element" onclick="toggleDetails('aw-details')">
+                        💧 Actividad de Agua (aᵨ)
+                    </h3>
+                    
+                    <div id="aw-details" class="hidden space-y-4">
+                        <div class="bg-blue-100 rounded-lg p-4">
+                            <p class="text-blue-800 mb-2">
+                                <strong>Agua "disponible"</strong> para microorganismos (0 = seco, 1.0 = agua pura)
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-red-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-red-800 mb-2">Mayoría de patógenos</h4>
+                                <p class="text-sm text-red-700">Necesitan aᵨ > 0.95</p>
+                            </div>
+                            <div class="bg-orange-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-orange-800 mb-2">S. aureus (rebelde)</h4>
+                                <p class="text-sm text-orange-700">Crece hasta aᵨ = 0.86</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-brown-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🥩</div>
+                                <h4 class="font-semibold">Secado</h4>
+                                <p class="text-sm">Cecina</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 text-center border-2 border-gray-200">
+                                <div class="text-3xl mb-2">🧂</div>
+                                <h4 class="font-semibold">Sal</h4>
+                                <p class="text-sm">Jamón serrano</p>
+                            </div>
+                            <div class="bg-yellow-100 rounded-lg p-4 text-center">
+                                <div class="text-3xl mb-2">🍯</div>
+                                <h4 class="font-semibold">Azúcar</h4>
+                                <p class="text-sm">Leche condensada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Intrinsic Factors -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="factor-card bg-purple-50 rounded-lg p-6 border-l-4 border-purple-500">
+                        <h3 class="text-xl font-semibold text-purple-800 mb-3">⚡ Potencial Óxido-Reducción (Eh)</h3>
+                        <div class="space-y-2 text-sm">
+                            <p class="text-purple-700">🔴 Eh positivo → Favorece aerobios</p>
+                            <p class="text-purple-700">🔵 Eh negativo → Favorece anaerobios</p>
+                            <p class="text-xs text-purple-600 mt-2">Ej: Interior del músculo, latas de conserva</p>
+                        </div>
+                    </div>
+
+                    <div class="factor-card bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+                        <h3 class="text-xl font-semibold text-green-800 mb-3">🍽️ Contenido de Nutrientes</h3>
+                        <div class="space-y-2 text-sm">
+                            <p class="text-green-700">🥩 Alimentos animales = Buffet 5⭐</p>
+                            <p class="text-green-700">🥛 Alto en carbohidratos → Fermentadores</p>
+                        </div>
+                    </div>
+
+                    <div class="factor-card bg-orange-50 rounded-lg p-6 border-l-4 border-orange-500">
+                        <h3 class="text-xl font-semibold text-orange-800 mb-3">🛡️ Estructuras Biológicas</h3>
+                        <div class="space-y-2 text-sm">
+                            <p class="text-orange-700">🥚 Cáscara de huevo</p>
+                            <p class="text-orange-700">🐄 Piel del animal</p>
+                            <p class="text-orange-700">⚠️ Cortes/golpes = Exposición</p>
+                        </div>
+                    </div>
+
+                    <div class="factor-card bg-pink-50 rounded-lg p-6 border-l-4 border-pink-500">
+                        <h3 class="text-xl font-semibold text-pink-800 mb-3">🧬 Antimicrobianos Naturales</h3>
+                        <div class="space-y-2 text-sm">
+                            <p class="text-pink-700">🥚 Lisozima (clara de huevo)</p>
+                            <p class="text-pink-700">🥛 Lactoperoxidasa (leche cruda)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenge Section -->
+        <div id="section-desafio" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    🏆 Desafío para el MVZ
+                    <span class="block text-lg font-normal text-gray-600 mt-2">El Desafío del Ingeniero en Alimentos</span>
+                </h2>
+
+                <!-- Challenge Description -->
+                <div class="bg-gradient-to-r from-orange-100 to-red-100 rounded-xl p-6 mb-8 border-l-4 border-orange-500">
+                    <div class="flex items-center mb-4">
+                        <div class="text-4xl mr-4">🥩</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-orange-800">Actividad Interactiva 2</h3>
+                            <p class="text-orange-700 font-semibold">"El Desafío del Ingeniero en Alimentos"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4 mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">🎯 Objetivo:</h4>
+                        <p class="text-gray-700 mb-3">Utilizar los conceptos de factores intrínsecos y extrínsecos para diseñar una estrategia de conservación.</p>
+                        
+                        <h4 class="font-semibold text-gray-800 mb-2">📋 Tarea (en equipos):</h4>
+                        <p class="text-gray-700 mb-3 italic">"Ustedes son contratados para desarrollar un nuevo producto: una botana de carne de pavo seca y sazonada (jerky), que sea estable a temperatura ambiente por 6 meses."</p>
+                        
+                        <h4 class="font-semibold text-gray-800 mb-2">📝 Instrucciones:</h4>
+                        <ol class="list-decimal list-inside text-gray-700 space-y-1">
+                            <li>Listen al menos 3 factores intrínsecos que modificarían en la carne de pavo fresca para lograr la conservación.</li>
+                            <li>Listen al menos 2 factores extrínsecos que controlarían durante el proceso y empaque.</li>
+                            <li>Para cada factor, expliquen cómo lo modificarían (ej. "Para el factor X, haríamos Y...") y por qué esa modificación ayuda a controlar el crecimiento microbiano (ej. "...esto inhibe a las bacterias Z porque...").</li>
+                            <li>Preparen una presentación de 2 minutos de su "plan de conservación".</li>
+                        </ol>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="startChallenge()" id="start-btn" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                            🚀 Comenzar Desafío
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Challenge Interface -->
+                <div id="challenge-interface" class="hidden">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <!-- Left Panel - Input Form -->
+                        <div class="space-y-6">
+                            <!-- Intrinsic Factors -->
+                            <div class="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-500">
+                                <h3 class="text-xl font-bold text-blue-800 mb-4">
+                                    🧬 Factores Intrínsecos (mínimo 3)
+                                </h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="bg-white rounded-lg p-4">
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Factor 1:</label>
+                                        <select id="intrinsic1" class="w-full p-2 border rounded mb-2">
+                                            <option value="">Selecciona un factor...</option>
+                                            <option value="aw">Actividad de Agua (aᵨ)</option>
+                                            <option value="ph">pH</option>
+                                            <option value="nutrients">Contenido de Nutrientes</option>
+                                            <option value="antimicrobials">Antimicrobianos Naturales</option>
+                                            <option value="structure">Estructuras Biológicas</option>
+                                        </select>
+                                        <textarea id="intrinsic1-how" placeholder="¿Cómo lo modificarías?" class="w-full p-2 border rounded mb-2 text-sm" rows="2"></textarea>
+                                        <textarea id="intrinsic1-why" placeholder="¿Por qué ayuda a controlar microorganismos?" class="w-full p-2 border rounded text-sm" rows="2"></textarea>
+                                    </div>
+
+                                    <div class="bg-white rounded-lg p-4">
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Factor 2:</label>
+                                        <select id="intrinsic2" class="w-full p-2 border rounded mb-2">
+                                            <option value="">Selecciona un factor...</option>
+                                            <option value="aw">Actividad de Agua (aᵨ)</option>
+                                            <option value="ph">pH</option>
+                                            <option value="nutrients">Contenido de Nutrientes</option>
+                                            <option value="antimicrobials">Antimicrobianos Naturales</option>
+                                            <option value="structure">Estructuras Biológicas</option>
+                                        </select>
+                                        <textarea id="intrinsic2-how" placeholder="¿Cómo lo modificarías?" class="w-full p-2 border rounded mb-2 text-sm" rows="2"></textarea>
+                                        <textarea id="intrinsic2-why" placeholder="¿Por qué ayuda a controlar microorganismos?" class="w-full p-2 border rounded text-sm" rows="2"></textarea>
+                                    </div>
+
+                                    <div class="bg-white rounded-lg p-4">
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Factor 3:</label>
+                                        <select id="intrinsic3" class="w-full p-2 border rounded mb-2">
+                                            <option value="">Selecciona un factor...</option>
+                                            <option value="aw">Actividad de Agua (aᵨ)</option>
+                                            <option value="ph">pH</option>
+                                            <option value="nutrients">Contenido de Nutrientes</option>
+                                            <option value="antimicrobials">Antimicrobianos Naturales</option>
+                                            <option value="structure">Estructuras Biológicas</option>
+                                        </select>
+                                        <textarea id="intrinsic3-how" placeholder="¿Cómo lo modificarías?" class="w-full p-2 border rounded mb-2 text-sm" rows="2"></textarea>
+                                        <textarea id="intrinsic3-why" placeholder="¿Por qué ayuda a controlar microorganismos?" class="w-full p-2 border rounded text-sm" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Extrinsic Factors -->
+                            <div class="bg-green-50 rounded-lg p-6 border-l-4 border-green-500">
+                                <h3 class="text-xl font-bold text-green-800 mb-4">
+                                    🌡️ Factores Extrínsecos (mínimo 2)
+                                </h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="bg-white rounded-lg p-4">
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Factor 1:</label>
+                                        <select id="extrinsic1" class="w-full p-2 border rounded mb-2">
+                                            <option value="">Selecciona un factor...</option>
+                                            <option value="temperature">Temperatura</option>
+                                            <option value="humidity">Humedad Relativa</option>
+                                            <option value="atmosphere">Composición Gaseosa</option>
+                                            <option value="packaging">Empaque</option>
+                                        </select>
+                                        <textarea id="extrinsic1-how" placeholder="¿Cómo lo controlarías?" class="w-full p-2 border rounded mb-2 text-sm" rows="2"></textarea>
+                                        <textarea id="extrinsic1-why" placeholder="¿Por qué ayuda a controlar microorganismos?" class="w-full p-2 border rounded text-sm" rows="2"></textarea>
+                                    </div>
+
+                                    <div class="bg-white rounded-lg p-4">
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Factor 2:</label>
+                                        <select id="extrinsic2" class="w-full p-2 border rounded mb-2">
+                                            <option value="">Selecciona un factor...</option>
+                                            <option value="temperature">Temperatura</option>
+                                            <option value="humidity">Humedad Relativa</option>
+                                            <option value="atmosphere">Composición Gaseosa</option>
+                                            <option value="packaging">Empaque</option>
+                                        </select>
+                                        <textarea id="extrinsic2-how" placeholder="¿Cómo lo controlarías?" class="w-full p-2 border rounded mb-2 text-sm" rows="2"></textarea>
+                                        <textarea id="extrinsic2-why" placeholder="¿Por qué ayuda a controlar microorganismos?" class="w-full p-2 border rounded text-sm" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button onclick="generatePlan()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors mr-4">
+                                    📋 Generar Plan de Conservación
+                                </button>
+                                <button onclick="resetChallenge()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                                    🔄 Reiniciar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel - Results -->
+                        <div class="space-y-6">
+                            <!-- Tips Panel -->
+                            <div class="bg-yellow-50 rounded-lg p-6 border-l-4 border-yellow-500">
+                                <h3 class="text-lg font-bold text-yellow-800 mb-3">💡 Consejos del Experto</h3>
+                                <div class="space-y-2 text-sm text-yellow-700">
+                                    <p><strong>Para jerky de pavo:</strong></p>
+                                    <ul class="list-disc list-inside space-y-1 ml-4">
+                                        <li>La deshidratación es clave (reduce aᵨ)</li>
+                                        <li>El marinado puede bajar el pH</li>
+                                        <li>La sal ayuda con la conservación</li>
+                                        <li>El empaque al vacío elimina oxígeno</li>
+                                        <li>Los conservadores naturales son una opción</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Generated Plan -->
+                            <div id="conservation-plan" class="hidden bg-gradient-to-br from-green-50 to-blue-50 rounded-lg p-6 border-l-4 border-green-500">
+                                <h3 class="text-xl font-bold text-green-800 mb-4">📋 Tu Plan de Conservación</h3>
+                                <div id="plan-content" class="space-y-4"></div>
+                                
+                                <div class="mt-6 p-4 bg-white rounded-lg">
+                                    <h4 class="font-bold text-gray-800 mb-2">🎯 Evaluación del Plan:</h4>
+                                    <div id="plan-evaluation" class="text-sm"></div>
+                                </div>
+
+                                <div class="mt-4 text-center">
+                                    <button onclick="downloadPlan()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition-colors">
+                                        📥 Descargar Plan (PDF simulado)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Example Solutions -->
+                            <div class="bg-purple-50 rounded-lg p-6 border-l-4 border-purple-500">
+                                <h3 class="text-lg font-bold text-purple-800 mb-3">🔍 Ejemplos de Soluciones</h3>
+                                <button onclick="showExamples()" class="text-purple-700 hover:text-purple-900 underline text-sm">
+                                    Ver ejemplos de estrategias exitosas →
+                                </button>
+                                
+                                <div id="examples-content" class="hidden mt-4 space-y-3 text-sm text-purple-700">
+                                    <div class="bg-white rounded p-3">
+                                        <strong>Estrategia A:</strong> Deshidratación + Marinado ácido + Empaque al vacío
+                                    </div>
+                                    <div class="bg-white rounded p-3">
+                                        <strong>Estrategia B:</strong> Sal + Especias antimicrobianas + Atmósfera modificada
+                                    </div>
+                                    <div class="bg-white rounded p-3">
+                                        <strong>Estrategia C:</strong> Fermentación controlada + Secado + Antioxidantes naturales
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulator Section -->
+        <div id="section-simulador" class="section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                    🧪 Simulador de Condiciones
+                    <span class="block text-lg font-normal text-gray-600 mt-2">Experimenta con diferentes factores</span>
+                </h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Controls -->
+                    <div class="space-y-6">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Temperatura (°C)</label>
+                            <input type="range" id="temp-slider" min="-5" max="70" value="20" class="w-full">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>-5°C</span>
+                                <span id="temp-value">20°C</span>
+                                <span>70°C</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">pH</label>
+                            <input type="range" id="ph-slider" min="1" max="14" step="0.1" value="7" class="w-full">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>1 (Ácido)</span>
+                                <span id="ph-value">7.0</span>
+                                <span>14 (Básico)</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Actividad de Agua (aᵨ)</label>
+                            <input type="range" id="aw-slider" min="0" max="1" step="0.01" value="0.98" class="w-full">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>0 (Seco)</span>
+                                <span id="aw-value">0.98</span>
+                                <span>1 (Agua pura)</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Atmósfera</label>
+                            <select id="atmosphere-select" class="w-full p-2 border rounded">
+                                <option value="aerobic">Aeróbica (con O₂)</option>
+                                <option value="anaerobic">Anaeróbica (sin O₂)</option>
+                                <option value="map">Atmósfera Modificada</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Resultado de la Simulación</h3>
+                        
+                        <div id="simulation-result" class="space-y-4">
+                            <div class="bg-green-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-green-800 mb-2">Estado del Alimento</h4>
+                                <p id="food-status" class="text-green-700">Condiciones seguras</p>
+                            </div>
+
+                            <div class="bg-blue-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-blue-800 mb-2">Microorganismos Favorecidos</h4>
+                                <div id="microbe-status" class="text-blue-700">
+                                    <p>• Bacterias mesófilas</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-yellow-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-yellow-800 mb-2">Recomendaciones</h4>
+                                <div id="recommendations" class="text-yellow-700">
+                                    <p>• Mantener refrigeración</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(`section-${sectionName}`).classList.remove('hidden');
+            
+            // Update tab styles
+            document.querySelectorAll('[id^="tab-"]').forEach(tab => {
+                tab.classList.remove('bg-blue-600', 'text-white');
+                tab.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            document.getElementById(`tab-${sectionName}`).classList.remove('bg-gray-200', 'text-gray-700');
+            document.getElementById(`tab-${sectionName}`).classList.add('bg-blue-600', 'text-white');
+        }
+
+        // Toggle details functionality
+        function toggleDetails(elementId) {
+            const element = document.getElementById(elementId);
+            element.classList.toggle('hidden');
+        }
+
+        // Simulator functionality
+        function updateSimulation() {
+            const temp = parseInt(document.getElementById('temp-slider').value);
+            const ph = parseFloat(document.getElementById('ph-slider').value);
+            const aw = parseFloat(document.getElementById('aw-slider').value);
+            const atmosphere = document.getElementById('atmosphere-select').value;
+
+            // Update display values
+            document.getElementById('temp-value').textContent = `${temp}°C`;
+            document.getElementById('ph-value').textContent = ph.toFixed(1);
+            document.getElementById('aw-value').textContent = aw.toFixed(2);
+
+            // Analyze conditions
+            let status = '';
+            let microbes = [];
+            let recommendations = [];
+
+            // Temperature analysis
+            if (temp >= 5 && temp <= 60) {
+                status = '⚠️ ZONA DE PELIGRO - Alto riesgo';
+                if (temp >= 20 && temp <= 45) {
+                    microbes.push('• Bacterias mesófilas patógenas (Salmonella, E. coli)');
+                }
+            } else if (temp < 5) {
+                status = '❄️ Refrigeración - Riesgo bajo';
+                microbes.push('• Bacterias psicrótrofas (Listeria, Pseudomonas)');
+            } else {
+                status = '🔥 Alta temperatura - Riesgo bajo';
+                microbes.push('• Bacterias termófilas');
+            }
+
+            // pH analysis
+            if (ph < 4.6) {
+                status += ' | pH ácido - Barrera efectiva';
+                recommendations.push('• pH bajo inhibe patógenos');
+            } else if (ph > 7) {
+                microbes.push('• Bacterias alcalófilas');
+            }
+
+            // Water activity analysis
+            if (aw < 0.86) {
+                status += ' | aᵨ muy baja - Conservación efectiva';
+                recommendations.push('• Actividad de agua demasiado baja para patógenos');
+            } else if (aw < 0.95) {
+                recommendations.push('• Solo S. aureus puede crecer a esta aᵨ');
+            } else {
+                microbes.push('• Mayoría de bacterias patógenas pueden crecer');
+            }
+
+            // Atmosphere analysis
+            if (atmosphere === 'aerobic') {
+                microbes.push('• Bacterias aeróbicas (Pseudomonas)');
+            } else if (atmosphere === 'anaerobic') {
+                microbes.push('• Bacterias anaeróbicas (Clostridium)');
+            } else {
+                recommendations.push('• Atmósfera modificada extiende vida útil');
+            }
+
+            // General recommendations
+            if (temp >= 5 && temp <= 60) {
+                recommendations.push('• Sacar de la zona de peligro inmediatamente');
+            }
+            if (aw > 0.95 && ph > 4.6) {
+                recommendations.push('• Considerar reducir pH o actividad de agua');
+            }
+
+            // Update display
+            document.getElementById('food-status').textContent = status;
+            document.getElementById('microbe-status').innerHTML = microbes.join('<br>');
+            document.getElementById('recommendations').innerHTML = recommendations.join('<br>');
+        }
+
+        // Event listeners for simulator
+        document.getElementById('temp-slider').addEventListener('input', updateSimulation);
+        document.getElementById('ph-slider').addEventListener('input', updateSimulation);
+        document.getElementById('aw-slider').addEventListener('input', updateSimulation);
+        document.getElementById('atmosphere-select').addEventListener('change', updateSimulation);
+
+        // Initialize
+        updateSimulation();
+
+        // Challenge Functions
+        function startChallenge() {
+            document.getElementById('challenge-interface').classList.remove('hidden');
+            document.getElementById('start-btn').style.display = 'none';
+        }
+
+        function resetChallenge() {
+            // Clear all form fields
+            const selects = ['intrinsic1', 'intrinsic2', 'intrinsic3', 'extrinsic1', 'extrinsic2'];
+            const textareas = ['intrinsic1-how', 'intrinsic1-why', 'intrinsic2-how', 'intrinsic2-why', 
+                             'intrinsic3-how', 'intrinsic3-why', 'extrinsic1-how', 'extrinsic1-why', 
+                             'extrinsic2-how', 'extrinsic2-why'];
+            
+            selects.forEach(id => document.getElementById(id).value = '');
+            textareas.forEach(id => document.getElementById(id).value = '');
+            
+            // Hide results
+            document.getElementById('conservation-plan').classList.add('hidden');
+            document.getElementById('examples-content').classList.add('hidden');
+        }
+
+        function generatePlan() {
+            // Collect all input data
+            const intrinsicFactors = [];
+            const extrinsicFactors = [];
+            
+            // Collect intrinsic factors
+            for (let i = 1; i <= 3; i++) {
+                const factor = document.getElementById(`intrinsic${i}`).value;
+                const how = document.getElementById(`intrinsic${i}-how`).value;
+                const why = document.getElementById(`intrinsic${i}-why`).value;
+                
+                if (factor && how && why) {
+                    intrinsicFactors.push({
+                        factor: getFactorName(factor, 'intrinsic'),
+                        how: how,
+                        why: why
+                    });
+                }
+            }
+            
+            // Collect extrinsic factors
+            for (let i = 1; i <= 2; i++) {
+                const factor = document.getElementById(`extrinsic${i}`).value;
+                const how = document.getElementById(`extrinsic${i}-how`).value;
+                const why = document.getElementById(`extrinsic${i}-why`).value;
+                
+                if (factor && how && why) {
+                    extrinsicFactors.push({
+                        factor: getFactorName(factor, 'extrinsic'),
+                        how: how,
+                        why: why
+                    });
+                }
+            }
+            
+            // Validate minimum requirements
+            if (intrinsicFactors.length < 3) {
+                showMessage('⚠️ Necesitas completar al menos 3 factores intrínsecos', 'warning');
+                return;
+            }
+            
+            if (extrinsicFactors.length < 2) {
+                showMessage('⚠️ Necesitas completar al menos 2 factores extrínsecos', 'warning');
+                return;
+            }
+            
+            // Generate and display plan
+            displayConservationPlan(intrinsicFactors, extrinsicFactors);
+        }
+
+        function getFactorName(value, type) {
+            const intrinsicNames = {
+                'aw': 'Actividad de Agua (aᵨ)',
+                'ph': 'pH',
+                'nutrients': 'Contenido de Nutrientes',
+                'antimicrobials': 'Antimicrobianos Naturales',
+                'structure': 'Estructuras Biológicas'
+            };
+            
+            const extrinsicNames = {
+                'temperature': 'Temperatura',
+                'humidity': 'Humedad Relativa',
+                'atmosphere': 'Composición Gaseosa',
+                'packaging': 'Empaque'
+            };
+            
+            return type === 'intrinsic' ? intrinsicNames[value] : extrinsicNames[value];
+        }
+
+        function displayConservationPlan(intrinsicFactors, extrinsicFactors) {
+            const planContent = document.getElementById('plan-content');
+            const planEvaluation = document.getElementById('plan-evaluation');
+            
+            let html = '';
+            
+            // Intrinsic factors section
+            html += '<div class="bg-blue-100 rounded-lg p-4 mb-4">';
+            html += '<h4 class="font-bold text-blue-800 mb-3">🧬 Factores Intrínsecos:</h4>';
+            intrinsicFactors.forEach((factor, index) => {
+                html += `<div class="mb-3 bg-white rounded p-3">`;
+                html += `<h5 class="font-semibold text-blue-700">${index + 1}. ${factor.factor}</h5>`;
+                html += `<p class="text-sm text-gray-700 mt-1"><strong>Cómo:</strong> ${factor.how}</p>`;
+                html += `<p class="text-sm text-gray-700 mt-1"><strong>Por qué:</strong> ${factor.why}</p>`;
+                html += `</div>`;
+            });
+            html += '</div>';
+            
+            // Extrinsic factors section
+            html += '<div class="bg-green-100 rounded-lg p-4">';
+            html += '<h4 class="font-bold text-green-800 mb-3">🌡️ Factores Extrínsecos:</h4>';
+            extrinsicFactors.forEach((factor, index) => {
+                html += `<div class="mb-3 bg-white rounded p-3">`;
+                html += `<h5 class="font-semibold text-green-700">${index + 1}. ${factor.factor}</h5>`;
+                html += `<p class="text-sm text-gray-700 mt-1"><strong>Cómo:</strong> ${factor.how}</p>`;
+                html += `<p class="text-sm text-gray-700 mt-1"><strong>Por qué:</strong> ${factor.why}</p>`;
+                html += `</div>`;
+            });
+            html += '</div>';
+            
+            planContent.innerHTML = html;
+            
+            // Generate evaluation
+            const evaluation = evaluatePlan(intrinsicFactors, extrinsicFactors);
+            planEvaluation.innerHTML = evaluation;
+            
+            // Show the plan
+            document.getElementById('conservation-plan').classList.remove('hidden');
+        }
+
+        function evaluatePlan(intrinsicFactors, extrinsicFactors) {
+            let score = 0;
+            let feedback = [];
+            
+            // Check for key factors
+            const hasAw = intrinsicFactors.some(f => f.factor.includes('Actividad de Agua'));
+            const hasPh = intrinsicFactors.some(f => f.factor.includes('pH'));
+            const hasTemp = extrinsicFactors.some(f => f.factor.includes('Temperatura'));
+            const hasPackaging = extrinsicFactors.some(f => f.factor.includes('Empaque'));
+            
+            if (hasAw) {
+                score += 25;
+                feedback.push('✅ Excelente: Consideraste la actividad de agua, crucial para jerky');
+            } else {
+                feedback.push('⚠️ Considera: La actividad de agua es fundamental para productos secos');
+            }
+            
+            if (hasPh) {
+                score += 20;
+                feedback.push('✅ Bien: El pH es importante para inhibir patógenos');
+            }
+            
+            if (hasTemp) {
+                score += 20;
+                feedback.push('✅ Correcto: El control de temperatura es esencial');
+            }
+            
+            if (hasPackaging) {
+                score += 20;
+                feedback.push('✅ Perfecto: El empaque protege el producto final');
+            }
+            
+            // Bonus points for completeness
+            if (intrinsicFactors.length >= 3 && extrinsicFactors.length >= 2) {
+                score += 15;
+                feedback.push('✅ Completo: Cubriste todos los requisitos mínimos');
+            }
+            
+            let grade = '';
+            if (score >= 90) grade = '🏆 Excelente (A+)';
+            else if (score >= 80) grade = '🥇 Muy Bueno (A)';
+            else if (score >= 70) grade = '🥈 Bueno (B)';
+            else if (score >= 60) grade = '🥉 Aceptable (C)';
+            else grade = '📚 Necesita Mejoras (D)';
+            
+            return `
+                <div class="mb-3">
+                    <span class="text-lg font-bold">${grade}</span>
+                    <span class="text-gray-600 ml-2">(${score}/100 puntos)</span>
+                </div>
+                <div class="space-y-1">
+                    ${feedback.map(f => `<p class="text-sm">${f}</p>`).join('')}
+                </div>
+            `;
+        }
+
+        function showExamples() {
+            const content = document.getElementById('examples-content');
+            content.classList.toggle('hidden');
+        }
+
+        function downloadPlan() {
+            // Simulate PDF download
+            showMessage('📥 Plan descargado exitosamente (simulación)', 'success');
+        }
+
+        function showMessage(message, type) {
+            // Create temporary message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `fixed top-4 right-4 p-4 rounded-lg text-white z-50 ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'warning' ? 'bg-yellow-500' : 'bg-red-500'
+            }`;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                document.body.removeChild(messageDiv);
+            }, 3000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f0b5bff5926b5b',t:'MTc2MDU0NTkyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
